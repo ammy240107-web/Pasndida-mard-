@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>For My Favorite Person ❤️</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            /* Classy Deep Blue & Gold Vibe */
+            background: linear-gradient(135deg, #1a2a6c, #b21f1f, #fdbb2d);
+            font-family: 'Poppins', sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Floating Stars Animation */
+        .star {
+            position: absolute;
+            top: -10%;
+            color: rgba(255, 255, 255, 0.6);
+            animation: fall linear infinite;
+            z-index: 1;
+        }
+        @keyframes fall {
+            0% { transform: translateY(0) rotate(0deg); opacity: 1; }
+            100% { transform: translateY(110vh) rotate(360deg); opacity: 0; }
+        }
+
+        #opener {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: #0f172a;
+            z-index: 100;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            color: white;
+            cursor: pointer;
+            transition: opacity 0.8s;
+        }
+        #opener h2 { font-family: 'Dancing Script', cursive; font-size: 3rem; color: #fdbb2d; animation: pulse 1.5s infinite; }
+        
+        .card {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
+            padding: 30px 20px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5);
+            text-align: center;
+            width: 85%;
+            max-width: 380px;
+            z-index: 10;
+            display: none;
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: white;
+        }
+
+        .photo-frame {
+            width: 140px;
+            height: 140px;
+            margin: 0 auto 15px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 4px solid #fdbb2d;
+            box-shadow: 0 5px 15px rgba(253, 187, 45, 0.3);
+        }
+        .photo-frame img { width: 100%; height: 100%; object-fit: cover; }
+
+        h1 { font-family: 'Dancing Script', cursive; color: #fdbb2d; font-size: 2.2rem; margin-bottom: 10px; }
+        
+        .message-box {
+            font-size: 0.95rem;
+            margin-bottom: 25px;
+            line-height: 1.6;
+            background: rgba(0, 0, 0, 0.3);
+            padding: 15px;
+            border-radius: 10px;
+            border-bottom: 2px solid #fdbb2d;
+        }
+
+        .question { font-weight: 600; margin-bottom: 20px; font-size: 1.1rem; }
+
+        .btn-group { position: relative; height: 50px; margin-top: 10px; width: 100%; }
+        
+        button {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 10px;
+            font-size: 1rem;
+            cursor: pointer;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        
+        .yes-btn {
+            background: #fdbb2d;
+            color: #1a2a6c;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-140%);
+        }
+        
+        .no-btn {
+            background: rgba(255,255,255,0.1);
+            color: #ddd;
+            border: 1px solid rgba(255,255,255,0.3);
+            position: absolute;
+            left: 50%;
+            transform: translateX(40%);
+        }
+
+        #cute-msg {
+            position: absolute;
+            top: -40px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #fdbb2d;
+            padding: 5px 15px;
+            border-radius: 5px;
+            font-size: 0.8rem;
+            color: #1a2a6c;
+            opacity: 0;
+            transition: 0.3s;
+            width: max-content;
+        }
+
+        #celebration { display: none; text-align: center; }
+        #celebration img { width: 85%; border-radius: 10px; margin-top: 10px; }
+
+        @keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.1); } 100% { transform: scale(1); } }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" loop>
+        <source src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="opener" onclick="startProposal()">
+        <h2>For My Favorite Person 💌</h2>
+        <p style="margin-top: 10px;">(Tap to see magic)</p>
+    </div>
+
+    <div id="star-container"></div>
+
+    <div class="card" id="mainCard">
+        <div id="cute-msg">Maan jao na Pookie 🥺</div>
+        
+        <div class="photo-frame">
+            <img src="https://images.unsplash.com/photo-1481214110143-ed630356e1bb?auto=format&fit=crop&w=500&q=60" alt="Boyfriend">
+        </div>
+
+        <h1>Mere Pasandida Mard ❤️</h1>
+
+        <div class="message-box">
+            "Talking to you makes my day better!<br>
+            I wanna spend my whole life with you. ✨<br><br>
+            Will you be my forever valentine<br>
+            and be forever with me?"
+        </div>
+
+        <div class="btn-group">
+            <button class="yes-btn" onclick="acceptLove()">YES 💍</button>
+            <button class="no-btn" id="noBtn" onclick="runAway()">NO</button>
+        </div>
+    </div>
+
+    <div class="card" id="celebration">
+        <h1 style="color: #fdbb2d;">I'm Yours! ♾️</h1>
+        <p>You're stuck with me now!</p>
+        <img src="https://media.giphy.com/media/v1.Y2lkPTc5MGI3NjExbDN4eDJjMzF0Z2h6emF3anR5eGZ3bmZqZzR3ZzR3ZzR3ZzR3ZzR3JmthJnB0PXM/26BRv0ThflsHCqDrG/giphy.gif" alt="Teddy Love">
+    </div>
+
+    <script>
+        function createStars() {
+            const container = document.getElementById('star-container');
+            const symbols = ['✨', '⭐', '❤️', '🌟'];
+            setInterval(() => {
+                const star = document.createElement('div');
+                star.classList.add('star');
+                star.innerText = symbols[Math.floor(Math.random() * symbols.length)];
+                star.style.left = Math.random() * 100 + 'vw';
+                star.style.animationDuration = Math.random() * 2 + 3 + 's';
+                container.appendChild(star);
+                setTimeout(() => { star.remove(); }, 5000);
+            }, 400);
+        }
+
+        function startProposal() {
+            document.getElementById('opener').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('opener').style.display = 'none';
+                document.getElementById('mainCard').style.display = 'block';
+                document.getElementById('bgMusic').play();
+                createStars();
+            }, 800);
+        }
+
+        const msgs = ["Maan jao na Pookie 🥺", "Dil todoge mera? 💔", "Ek baar socho! ✨", "Pls Baby 🎀", "No option but YES! 😉"];
+
+        function runAway() {
+            const btn = document.getElementById('noBtn');
+            const msgBox = document.getElementById('cute-msg');
+            const x = Math.random() * (window.innerWidth - 100);
+            const y = Math.random() * (window.innerHeight - 150);
+            btn.style.position = 'fixed';
+            btn.style.left = x + 'px';
+            btn.style.top = y + 'px';
+            msgBox.innerText = msgs[Math.floor(Math.random() * msgs.length)];
+            msgBox.style.opacity = '1';
+            setTimeout(() => { msgBox.style.opacity = '0'; }, 1000);
+        }
+
+        function acceptLove() {
+            document.getElementById('mainCard').style.display = 'none';
+            document.getElementById('celebration').style.display = 'block';
+            setInterval(() => {
+                const heart = document.createElement('div');
+                heart.classList.add('star');
+                heart.innerText = '❤️';
+                heart.style.left = Math.random() * 100 + 'vw';
+                heart.style.animationDuration = '2s';
+                document.body.appendChild(heart);
+            }, 100);
+        }
+    </script>
+</body>
+</html>
